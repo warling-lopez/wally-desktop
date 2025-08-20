@@ -1,0 +1,43 @@
+{
+  "name": "WALLY",
+  "version": "1.0.0",
+  "description": "Aplicación de escritorio para Wally", 
+  "author": {
+    "name": "WarHub",
+    "email": "warlinglopez01@gmail.com"
+  },
+  "homepage": "https://wai-app.vercel.app", 
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^37.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.wally.app",
+    "productName": "Wally",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "assets/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "assets/icon.png"
+    }
+  }
+}
